@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EduPro App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- LOGIN / PROFILE -->
+    <section id="login" class="page active">
+        <h2>👤 Login / Select Profile</h2>
+        <input type="text" id="username-input" placeholder="Enter your username" />
+        <button id="login-btn">Login</button>
+        <h3>Or select existing profile:</h3>
+        <div id="profile-list"></div>
+    </section>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav>
+            <button onclick="showPage('home')">Home</button>
+            <button onclick="showPage('lessons')">Lessons</button>
+            <button onclick="showPage('quiz')">Quiz</button>
+            <button onclick="showPage('progress')">Progress</button>
+            <button onclick="showPage('dashboard'); updateDashboard();">Dashboard</button>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+    <section id="home" class="page">
+        <h1>Welcome to EduPro App!</h1>
+        <p>Learn new skills, earn XP, level up, and track your progress!</p>
+    </section>
+
+    <!-- LESSONS -->
+    <section id="lessons" class="page">
+        <h2>📚 Lessons</h2>
+        <div id="lesson-list"></div>
+        <div id="lesson-content"></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="page">
+        <h2>📝 Quiz</h2>
+        <p id="question"></p>
+        <div id="answers"></div>
+        <p id="result"></p>
+    </section>
+
+    <!-- PROGRESS -->
+    <section id="progress" class="page">
+        <h2>📊 Progress</h2>
+        <p id="streak-text">🔥 Daily Streak: 0 days</p>
+        <p id="streak-reward-text"></p>
+        <div id="xp-container">
+            <div id="xp-bar"></div>
+        </div>
+        <p id="xp-text">XP: 0 / 100</p>
+        <p id="level-text">Level: 1</p>
+        <p id="progress-data"></p>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+        <h2>📈 Dashboard</h2>
+        <button id="theme-toggle">🌙 Toggle Theme</button>
+        <div class="dashboard-widgets">
+            <div class="widget" id="widget-streak">
+                <h3>🔥 Daily Streak</h3>
+                <p id="dashboard-streak">0 days</p>
+                <p id="dashboard-streak-reward"></p>
+            </div>
+            <div class="widget" id="widget-xp">
+                <h3>🏆 Level & XP</h3>
+                <canvas id="xp-chart" width="150" height="150"></canvas>
+                <p id="dashboard-level-text">Level: 1</p>
+            </div>
+            <div class="widget" id="widget-lessons">
+                <h3>📚 Lessons Completed</h3>
+                <canvas id="lesson-chart" width="200" height="150"></canvas>
+                <p id="dashboard-lessons">0 / 100</p>
+            </div>
+            <div class="widget" id="widget-leaderboard">
+                <h3>🏅 Leaderboard</h3>
+                <ol id="leaderboard-list"></ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONFETTI CANVAS -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
